@@ -9,6 +9,9 @@ import { scan } from 'rxjs';
   templateUrl: './recently-viewed.html',
 })
 export class RecentlyViewed {
+  private shopService = inject(ShopService);
+
+  public cart = toSignal(this.shopService.cart$, { requireSync: true });
   items = toSignal(
     inject(ShopService).viewed$.pipe(scan((all, p) => [...all, p], [] as { name: string }[])),
     {
