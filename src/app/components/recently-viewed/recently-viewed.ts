@@ -5,7 +5,7 @@ import { scan } from 'rxjs';
 @Component({
   imports: [],
   selector: 'app-recently-viewed',
-  styleUrl: './recently-viewed.css',
+  styleUrl: './recently-viewed.scss',
   templateUrl: './recently-viewed.html',
 })
 export class RecentlyViewed {
