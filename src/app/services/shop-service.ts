@@ -5,6 +5,29 @@ export interface Product {
   name: string;
   price: number;
 }
+
+const products = [
+  {
+    id: 1,
+    name: 'Scamsung S24 Ultra Pro Max',
+    price: 9999,
+  },
+  {
+    id: 2,
+    name: 'apple iPhone 101 ',
+    price: 30,
+  },
+  {
+    id: 3,
+    name: 'banana',
+    price: 200,
+  },
+  {
+    id: 4,
+    name: 'tap water 0.5L',
+    price: 4000,
+  },
+];
 @Injectable({
   providedIn: 'root',
 })
