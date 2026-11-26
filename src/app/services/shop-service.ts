@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AsyncSubject, BehaviorSubject, ReplaySubject, Subject } from 'rxjs';
+import { AsyncSubject, BehaviorSubject, ReplaySubject, skip, Subject } from 'rxjs';
 export interface Product {
   id: number;
   name: string;
@@ -40,6 +40,12 @@ export class ShopService {
   cart$ = new BehaviorSubject<Product[]>(JSON.parse(localStorage.getItem('cart') ?? '[]'));
   notify$ = new Subject<string>();
   viewed$ = new ReplaySubject<Product>(3);
+
+  constructor() {
+    this.cart$.pipe(skip(1)).subscribe((cart) => {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    });
+  }
 
   add(p: Product) {
     this.cart$.next([...this.cart$.value, p]);
