@@ -1,7 +1,9 @@
 <p>ბოლოს ნანახი</p>
+@if (toastMessage()) {
+<p style="font-size: 3rem; color: red" class="toast-container">{{toastMessage()}}</p>
 
-@for (p of items(); track $index) {
+} @for (p of items(); track $index) {
 <p>{{p.name}}</p>
 }@empty {
 <p>ჯერ არაფერიც არ გინახავს</p>
-} }
+}
