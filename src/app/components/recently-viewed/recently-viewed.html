@@ -7,3 +7,6 @@
 }@empty {
 <p>ჯერ არაფერიც არ გინახავს</p>
 }
+<button (click)="onPurchase()" [disabled]="isPending()">
+  {{ isPending() ? 'pending' : 'purchase' }}
+</button>

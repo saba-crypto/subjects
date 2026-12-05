@@ -1,7 +1,7 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Product, ShopService } from '../../services/shop-service';
-import { concat, map, of, scan, switchMap, timer } from 'rxjs';
+import { concat, finalize, map, of, scan, switchMap, timer } from 'rxjs';
 @Component({
   imports: [],
   selector: 'app-recently-viewed',
@@ -10,6 +10,9 @@ import { concat, map, of, scan, switchMap, timer } from 'rxjs';
 })
 export class RecentlyViewed {
   private shopService = inject(ShopService);
+  private destroyRef = inject(DestroyRef);
+
+  public isPending = signal(false);
 
   public cart = toSignal(this.shopService.cart$, { requireSync: true });
   public notify = toSignal(this.shopService.notify$);
@@ -30,9 +33,6 @@ export class RecentlyViewed {
     setTimeout(() => {
       this.shopService.notify$.next('hello there, this is toastMessage');
     }, 7000);
-    effect(() => {
-      console.log(this.toastMessage());
-    });
   }
 
   public toastMessage = toSignal(
@@ -50,4 +50,21 @@ export class RecentlyViewed {
       initialValue: [] as { name: string }[],
     },
   );
+
+  onPurchase() {
+    if (this.isPending()) {
+      return;
+    }
+
+    this.isPending.set(true);
+    this.shopService
+      .checkout()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.isPending.set(false)),
+      )
+      .subscribe((orderId) => {
+        console.log(orderId);
+      });
+  }
 }
