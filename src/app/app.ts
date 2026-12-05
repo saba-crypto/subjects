@@ -15,6 +15,7 @@ export class App {
 
   public cart = toSignal(this.shopService.cart$, { requireSync: true });
   public isCartOpen = signal(false);
+  public showRecentlyViewed = signal(false);
 
   public cartCount = computed(() => this.cart().length);
   public totalPrice = computed(() =>

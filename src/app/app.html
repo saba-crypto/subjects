@@ -3,3 +3,9 @@
 <button (click)="isCartOpen.set(true)">
   კალათა ({{ cartCount() }} პროდუქტი - {{ totalPrice() }}₾)
 </button>
+
+<button (click)="showRecentlyViewed.update((v) => !v)">ბოლოს ნანახი</button>
+
+@if (showRecentlyViewed()) {
+  <app-recently-viewed />
+}
