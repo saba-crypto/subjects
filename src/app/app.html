@@ -19,3 +19,21 @@
     </div>
   }
 </div>
+
+@if (isCartOpen()) {
+  <div>
+    @for (item of cart(); track $index) {
+      <div>
+        <span>{{ item.name }} — {{ item.price }}₾</span>
+        <button (click)="shopService.remove($index)">წაშლა</button>
+      </div>
+    } @empty {
+      <p>კალათა ცარიელია</p>
+    }
+
+    <button (click)="isCartOpen.set(false)">დახურვა</button>
+    <button (click)="onCheckout()" [disabled]="isPaying() || cart().length === 0">
+      {{ isPaying() ? 'მიმდინარეობს...' : 'გადახდა' }}
+    </button>
+  </div>
+}
