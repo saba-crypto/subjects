@@ -65,6 +65,7 @@ export class RecentlyViewed {
       )
       .subscribe((orderId) => {
         console.log(orderId);
+        this.shopService.notify$.next(`Purchase successful! (${orderId})`);
       });
   }
 }

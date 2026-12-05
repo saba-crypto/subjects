@@ -52,5 +52,8 @@ describe('RecentlyViewed', () => {
 
     expect(button.textContent?.trim()).toBe('purchase');
     expect(button.disabled).toBe(false);
+
+    const toast: HTMLElement | null = fixture.nativeElement.querySelector('.toast-container');
+    expect(toast?.textContent?.trim()).toBe('Purchase successful! (order--123)');
   });
 });
