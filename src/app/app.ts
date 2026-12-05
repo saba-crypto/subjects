@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
+import { concat, finalize, map, of, switchMap, timer } from 'rxjs';
 import { RecentlyViewed } from './components/recently-viewed/recently-viewed';
 import { ShopService } from './services/shop-service';
 
@@ -24,6 +24,13 @@ export class App {
   public cartCount = computed(() => this.cart().length);
   public totalPrice = computed(() =>
     this.cart().reduce((sum, item) => sum + item.price, 0),
+  );
+
+  public toastMessage = toSignal(
+    this.shopService.notify$.pipe(
+      switchMap((message) => concat(of(message), timer(2000).pipe(map(() => undefined)))),
+    ),
+    { initialValue: undefined },
   );
 
   public onCheckout() {

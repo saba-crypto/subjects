@@ -1,5 +1,9 @@
 <h1>მინი-მაღაზია</h1>
 
+@if (toastMessage()) {
+  <p class="toast">{{ toastMessage() }}</p>
+}
+
 <button (click)="isCartOpen.set(true)">
   კალათა ({{ cartCount() }} პროდუქტი - {{ totalPrice() }}₾)
 </button>
