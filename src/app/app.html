@@ -9,3 +9,13 @@
 @if (showRecentlyViewed()) {
   <app-recently-viewed />
 }
+
+<div>
+  @for (product of products; track product.id) {
+    <div>
+      <span>{{ product.name }} — {{ product.price }}₾</span>
+      <button (click)="shopService.view(product)">ნახვა</button>
+      <button (click)="shopService.add(product)">დამატება</button>
+    </div>
+  }
+</div>

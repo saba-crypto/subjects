@@ -37,6 +37,7 @@ const products = [
   providedIn: 'root',
 })
 export class ShopService {
+  readonly products: Product[] = products;
   cart$ = new BehaviorSubject<Product[]>(JSON.parse(localStorage.getItem('cart') ?? '[]'));
   notify$ = new Subject<string>();
   viewed$ = new ReplaySubject<Product>(3);

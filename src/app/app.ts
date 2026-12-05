@@ -14,6 +14,7 @@ export class App {
   protected shopService = inject(ShopService);
 
   public cart = toSignal(this.shopService.cart$, { requireSync: true });
+  public products = this.shopService.products;
   public isCartOpen = signal(false);
   public showRecentlyViewed = signal(false);
 
